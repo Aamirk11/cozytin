@@ -1520,6 +1520,9 @@ footer{
 </style>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="updates.css">
+<script src="catalog.js" defer></script>
+<script src="reviews.js" defer></script>
 </head>
 <body>
 
@@ -1536,10 +1539,11 @@ footer{
       </button>
     </div>
     <button class="ditem" onclick="goPage('home');closeDrawer()"><span class="di">🏠</span>Home</button>
+    <button class="ditem" onclick="goPage('brownbutter');closeDrawer()"><span class="di">🎄</span>Brown Butter M&amp;M Tin</button>
     <button class="ditem" onclick="goPage('biscoff');closeDrawer()"><span class="di">🤎</span>Biscoff Tin</button>
     <button class="ditem" onclick="goPage('cookiescream');closeDrawer()"><span class="di">🖤</span>Cookies &amp; Cream Tin</button>
     <button class="ditem" onclick="goPage('product');closeDrawer()"><span class="di">🍪</span>The Chicago Classic</button>
-    <button class="ditem" onclick="goPage('brownie');closeDrawer()"><span class="di">🍫</span>Double Choc Marshmallow</button>
+    <button class="ditem" onclick="goPage('brownie');closeDrawer()"><span class="di">🍫</span>S'mores</button>
     <button class="ditem" onclick="goPage('about');closeDrawer()"><span class="di">✨</span>Our Story</button>
     <button class="ditem" onclick="goPage('home');document.getElementById('drop-s').scrollIntoView({behavior:'smooth'});closeDrawer()"><span class="di">📅</span>Our Process</button>
     <div class="dsep"></div>
@@ -1549,7 +1553,7 @@ footer{
         🔔 Get Early Access
       </button>
     </div>
-    <div class="dcta"><button onclick="goPage('biscoff');closeDrawer()">Order the Biscoff Tin →</button></div>
+    <div class="dcta"><button onclick="goPage('brownbutter');closeDrawer()">Order the Brown Butter M&amp;M Tin →</button></div>
   </div>
 </div>
 
@@ -1614,7 +1618,7 @@ footer{
   <!-- INTRO -->
   <section class="intro">
     <h1 class="intro-h rv">Homemade<br><em>with love.</em></h1>
-    <p class="intro-sub rv d1">Soft, homemade cakes and cookies baked completely from scratch. Every tin made with care, ready for pickup in Morton Grove. Our Biscoff Tin just dropped!</p>
+    <p class="intro-sub rv d1">Soft, homemade cakes and cookies baked completely from scratch. Every tin made with care, ready for pickup in Morton Grove. Our holiday special, the Brown Butter M&amp;M Tin, is here December 16th–27th!</p>
     <div class="intro-btns rv d2">
       <button class="btn-p" onclick="document.getElementById('contact-s').scrollIntoView({behavior:'smooth'})">Order Now</button>
       <button class="btn-o" onclick="goPage('about')">Our Story</button>
@@ -1622,18 +1626,37 @@ footer{
   </section>
 
 
+  <div id="weekly-special"></div>
+
   <!-- PRODUCT GRID — two products side by side -->
   <section class="products-grid" id="products">
     <div class="products-wrap">
 
-      <!-- Biscoff Tin — NEW DROP -->
+      <!-- Brown Butter M&M Tin — HOLIDAY SPECIAL, Dec 16-27 2026 -->
+      <div class="prod-card rv left" onclick="goPage('brownbutter')">
+        <div class="prod-card-img">
+          <img src="images/brown-butter-mm.jpg" alt="Brown Butter M&amp;M Tin — brown butter cookies with red and green M&amp;M's in a Cozy Tin">
+          <div class="prod-card-badge" style="background:#B3261E;color:#fff;">Holiday Special</div>
+        </div>
+        <div class="prod-card-body">
+          <div class="prod-card-tag">December 16th–27th 🎄</div>
+          <h2 class="prod-card-name">Brown Butter<br><em>M&amp;M Tin</em></h2>
+          <div class="prod-card-price">$38</div>
+          <p class="prod-card-desc">Thick, soft brown butter cookies topped with melted milk chocolate and red and green M&amp;M's — packed into our signature Cozy Tin.</p>
+          <div class="prod-card-foot">
+            <button class="btn-p" onclick="event.stopPropagation();goPage('brownbutter')">Order Now — $38</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Biscoff Tin -->
       <div class="prod-card rv left" onclick="goPage('biscoff')">
         <div class="prod-card-img">
           <img src="images/biscoff.jpg" alt="Biscoff Tin — Biscoff cookie butter cookies in a Cozy Tin">
-          <div class="prod-card-badge" style="background:var(--green);color:#fff;">New Drop</div>
+          <div class="prod-card-badge" style="background:var(--green);color:#fff;">Signature Flavor</div>
         </div>
         <div class="prod-card-body">
-          <div class="prod-card-tag">Just Launched 🤎</div>
+          <div class="prod-card-tag">Always Available 🤎</div>
           <h2 class="prod-card-name">Biscoff<br><em>Tin</em></h2>
           <div class="prod-card-price">$38</div>
           <p class="prod-card-desc">Thick, soft cookies made with Biscoff cookie butter and white chocolate, topped with cookie butter, milk chocolate drops, and a Biscoff crumb — packed into our signature Cozy Tin.</p>
@@ -1650,7 +1673,7 @@ footer{
           <div class="prod-card-badge" style="background:var(--navy);color:#fff;">Available</div>
         </div>
         <div class="prod-card-body">
-          <div class="prod-card-tag">New Drop 🖤</div>
+          <div class="prod-card-tag">Signature Flavor 🖤</div>
           <h2 class="prod-card-name">Cookies &amp; Cream<br><em>Tin</em></h2>
           <div class="prod-card-price">$35</div>
           <p class="prod-card-desc">Thick, soft cookies loaded with crushed cookies-and-cream, white chocolate, and a melted milk chocolate top — packed into our signature Cozy Tin.</p>
@@ -1677,15 +1700,15 @@ footer{
         </div>
       </div>
 
-      <!-- Double Chocolate Marshmallow Cookie -->
+      <!-- S'mores Cookie -->
       <div class="prod-card rv right" onclick="goPage('brownie')">
         <div class="prod-card-img">
-          <img src="images/brownie-1.jpg" alt="Double Chocolate Marshmallow Cookie Tin">
+          <img src="images/brownie-1.jpg" alt="S'mores Cookie Tin">
           <div class="prod-card-badge" style="background:var(--navy);color:#fff;">Available</div>
         </div>
         <div class="prod-card-body">
-          <div class="prod-card-tag">New Drop 🍫</div>
-          <h2 class="prod-card-name">Double Chocolate<br><em>Marshmallow</em></h2>
+          <div class="prod-card-tag">Signature Flavor 🍫</div>
+          <h2 class="prod-card-name">S'mores<br><em>Tin</em></h2>
           <div class="prod-card-price">$30</div>
           <p class="prod-card-desc">Rich fudgy brownies loaded with toasted marshmallow — packed into the same signature CozyTin. Made from scratch.</p>
           <div class="prod-card-foot">
@@ -1731,7 +1754,7 @@ footer{
       <div class="brownie-text rv left">
         <div class="brownie-ey">Now Available</div>
         <h2 class="brownie-h">
-          Double Chocolate<br>Marshmallow.
+          S'mores.
           <em>Made from scratch.</em>
         </h2>
         <p class="brownie-body">
@@ -1743,10 +1766,10 @@ footer{
       </div>
       <div class="brownie-imgs rv right">
         <div class="brownie-img-wrap" style="cursor:pointer;" onclick="goPage('brownie')">
-          <img src="images/brownie-2.jpg" alt="CozyTin Double Chocolate Marshmallow Tin">
+          <img src="images/brownie-2.jpg" alt="CozyTin S'mores Tin">
         </div>
         <div class="brownie-img-wrap" style="cursor:pointer;" onclick="goPage('brownie')">
-          <img src="images/brownie-1.jpg" alt="CozyTin Double Chocolate Marshmallow Close-up">
+          <img src="images/brownie-1.jpg" alt="CozyTin S'mores Close-up">
         </div>
       </div>
     </div>
@@ -1769,7 +1792,7 @@ footer{
           <div class="bstat-l">Per week</div>
         </div>
         <div>
-          <div class="bstat-v">$30</div>
+          <div class="bstat-v">From $25</div>
           <div class="bstat-l">Per tin</div>
         </div>
         <div>
@@ -1839,9 +1862,9 @@ footer{
         <div class="fresh-badge"><span class="fresh-badge-dot" style="background:var(--green);"></span>Limited Time Only · Now Taking Orders</div>
       </div>
 
-      <div class="ey">Limited Time Only · New Drops</div>
+      <div class="ey">Signature Flavors &amp; Weekly Specials</div>
       <h2 class="contact-h">Order Your Tin</h2>
-      <p class="contact-sub">Our newest drop — the Biscoff Tin — just landed, alongside the Cookies &amp; Cream Tin. Pick your tin below and we'll text you to confirm your pickup. We accept Zelle.</p>
+      <p class="contact-sub">Choose The Chicago Classic, S'mores, Double Chocolate, Cookies &amp; Cream, or Biscoff — plus our holiday special, the Brown Butter M&amp;M Tin, December 16th–27th. Pick your tin below and we'll text you to confirm your pickup. We accept Zelle.</p>
 
       <div class="order-form" style="margin-bottom:0;">
         <div class="steps">
@@ -1864,8 +1887,12 @@ footer{
             <label class="fl" for="gf-tin">Which Tin?</label>
             <select class="fi" id="gf-tin" style="cursor:pointer;" required onchange="updateHomeOrderBtn(this)">
               <option value="">Choose your tin...</option>
-              <option value="Biscoff Tin ($38.00) ">Biscoff Tin — $38</option>
-              <option value="Cookies &amp; Cream Tin ($35.00)">Cookies &amp; Cream Tin — $35</option>
+              <option value="The Chicago Classic ($25.00)">The Chicago Classic — $25</option>
+              <option value="S’mores ($30.00)">S'mores — $30</option>
+              <option value="Multiple quantity (Please clarify in the additional comments section)">Double Chocolate — $30</option>
+              <option value="Cookies &amp; Cream Tin ($35.00)">Cookies &amp; Cream — $35</option>
+              <option value="Biscoff Tin ($38.00) ">Biscoff — $38</option>
+              <option value="Brown Butter M&amp;M Tin ($38.00) ">Brown Butter M&amp;M — $38 · Holiday Special</option>
             </select>
           </div>
         </div>
@@ -1884,6 +1911,8 @@ footer{
       </div>
     </div>
   </section>
+
+  <section class="contact-s" id="reviews-section"><div class="reviews-inner"><div class="ey">From our customers</div><h2 class="contact-h">A little tin of happiness.</h2><p>Share your Cozy Tin experience. Your review appears right away.</p><div id="customer-reviews" aria-live="polite"></div><form id="review-form" class="order-form"><label class="fl" for="review-name">Your first name</label><input class="fi" id="review-name" name="name" required maxlength="60" autocomplete="given-name"><label class="fl" for="review-rating">Rating</label><select class="fi" id="review-rating" name="rating" required><option value="">Choose a rating</option><option value="5">5 — Loved it</option><option value="4">4 — Great</option><option value="3">3 — Good</option><option value="2">2 — Could be better</option><option value="1">1 — Disappointed</option></select><label class="fl" for="review-text">Your review</label><textarea class="fi" id="review-text" name="text" required minlength="10" maxlength="2000" rows="4"></textarea><button class="fsub" type="submit">Submit review</button><p id="review-status" role="status"></p></form></div></section>
 
   <!-- DROP / RESTOCKS — completely rebuilt, no text on photo -->
   <section class="drop-s" id="drop-s">
@@ -1929,7 +1958,7 @@ footer{
       <div class="drop-status rv">
         <div>
           <div class="ds-label">This Drop</div>
-          <div class="ds-val">Biscoff Tin — <span>New Drop</span></div>
+          <div class="ds-val" id="weekly-status">Brown Butter M&amp;M Tin — <span>Holiday Special, Dec 16–27 · $38</span></div>
           <div class="ds-live"><span class="live-dot" style="background:var(--green);"></span>Now taking orders · Pickup in Morton Grove</div>
         </div>
         <button class="btn-g" onclick="document.getElementById('contact-s').scrollIntoView({behavior:'smooth'})">
@@ -2006,10 +2035,11 @@ footer{
         <div class="flinks">
           <button class="flink" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
           <button class="flink" onclick="goPage('about')">Our Story</button>
+          <button class="flink" onclick="goPage('brownbutter')">Brown Butter M&amp;M Tin</button>
           <button class="flink" onclick="goPage('biscoff')">Biscoff Tin</button>
           <button class="flink" onclick="goPage('cookiescream')">Cookies &amp; Cream Tin</button>
           <button class="flink" onclick="goPage('product')">The Chicago Classic</button>
-          <button class="flink" onclick="goPage('brownie')">Double Choc Marshmallow</button>
+          <button class="flink" onclick="goPage('brownie')">S'mores</button>
           <button class="flink" onclick="document.getElementById('drop-s').scrollIntoView({behavior:'smooth'})">Our Process</button>
         </div>
       </div>
@@ -2156,7 +2186,7 @@ footer{
   <section class="about-cta">
     <div class="ey rv" style="justify-content:center;">Ready?</div>
     <h2 class="about-cta-h rv d1">Ready to get<br>your tin?</h2>
-    <p class="about-cta-sub rv d2">Order your Biscoff Tin — our newest drop, fresh out of the kitchen.</p>
+    <p class="about-cta-sub rv d2">Explore our signature tins and our Brown Butter M&amp;M Tin — a holiday special, December 16th–27th only.</p>
     <div class="about-cta-btns rv d3">
       <button class="btn-p" onclick="goPage('home');setTimeout(()=>document.getElementById('contact-s').scrollIntoView({behavior:'smooth'}),100)">🛒 Order Now — $38</button>
       <button class="btn-o" onclick="goPage('product')">View The Classic</button>
@@ -2496,6 +2526,308 @@ footer{
 </div>
 
 <!-- ============================
+     BROWN BUTTER M&M TIN PRODUCT PAGE (holiday special, Dec 16-27 2026)
+     ============================ -->
+<div class="page" id="page-brownbutter">
+  <div class="ann">Handmade from scratch · Pickup in Morton Grove, IL · <strong>thecozytin@gmail.com</strong></div>
+  <nav class="nav" id="nav-brownbutter">
+    <div class="ngroup">
+      <button class="ham" onclick="openDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="ngroup mid">
+      <div class="logo" onclick="goPage('home')">
+        <img src="images/nav-logo.png" alt="CozyTin" class="nav-logo-img">
+      </div>
+    </div>
+    <div class="ngroup end"></div>
+  </nav>
+  <div class="subnav">
+    <a class="subnav-email" href="mailto:thecozytin@gmail.com">thecozytin@gmail.com</a>
+    <div class="subnav-div"></div>
+    <div class="subnav-soc">
+      <a href="https://www.instagram.com/thecozytin/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@cozy.tin" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77-.39 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34l-.03-7.29a8.24 8.24 0 0 0 4.84 1.55V6.12a4.85 4.85 0 0 1-1.04-.43z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="pd-page">
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px;">
+      <div class="pd-crumb">
+        <button onclick="goPage('home')">Home</button>
+        <span class="pd-crumb-sep">›</span>
+        <span style="color:var(--navy);font-weight:600;">Brown Butter M&amp;M Tin</span>
+      </div>
+    </div>
+    <div class="pd-main">
+      <!-- LEFT: photos -->
+      <div>
+        <div class="pd-photo rv left">
+          <img src="images/brown-butter-mm.jpg" alt="Brown Butter M&amp;M Tin — brown butter cookies with red and green M&amp;M's in a Cozy Tin">
+        </div>
+        <div class="pd-photo rv left" style="margin-top:16px;">
+          <img src="images/brown-butter-mm-2.jpg" alt="Brown Butter M&amp;M Tin close-up — red and green M&amp;M's and melted milk chocolate">
+        </div>
+      </div>
+
+      <!-- RIGHT: product info column -->
+      <div class="pd-info-col rv right">
+        <div class="pd-badge" style="background:#B3261E;color:#fff;">🎄 Holiday Special · Dec 16–27</div>
+          <h1 class="pd-name">Brown Butter<br>M&amp;M Tin</h1>
+          <p class="pd-sub">Brown butter cookies topped with red &amp; green M&amp;M's</p>
+
+          <!-- Stat pills — always visible -->
+          <div class="pd-stats">
+            <div class="pd-stat">
+              <div class="pd-stat-n">$38</div>
+              <div class="pd-stat-l">Per Tin</div>
+            </div>
+            <div class="pd-stat-div"></div>
+            <div class="pd-stat">
+              <div class="pd-stat-n">Scratch</div>
+              <div class="pd-stat-l">Every Batch</div>
+            </div>
+            <div class="pd-stat-div"></div>
+            <div class="pd-stat">
+              <div class="pd-stat-n">Pickup</div>
+              <div class="pd-stat-l">Morton Grove</div>
+            </div>
+            <div class="pd-stat-div"></div>
+            <div class="pd-stat">
+              <div class="pd-stat-n">🎄</div>
+              <div class="pd-stat-l">Dec 16–27</div>
+            </div>
+          </div>
+
+          <!-- Price row -->
+          <div class="pd-price-row">
+            <span class="pd-price">$38</span>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8F3EC;color:#2E7D52;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(46,125,82,.3);">🎄 Dec 16–27 Only</span>
+          </div>
+
+          <p class="pd-desc">Our holiday special, here December 16th–27th only. Thick, soft-baked brown butter cookies topped with melted milk chocolate and red and green M&amp;M's — packed into our signature Cozy Tin and made from scratch. Order ahead and pick up fresh in Morton Grove.</p>
+
+          <!-- Ingredients — visible, not hidden in accordion -->
+          <div class="pd-ings">
+            <div class="pd-ings-label">What goes in</div>
+            <div class="ing-pills">
+              <span class="ing-pill">Brown Butter</span>
+              <span class="ing-pill">Farm Eggs</span>
+              <span class="ing-pill">M&amp;M's</span>
+              <span class="ing-pill">Milk Chocolate</span>
+              <span class="ing-pill">Unbleached Flour</span>
+            </div>
+            <div style="margin-top:14px;padding:12px 16px;background:#FFF8E1;border:1.5px solid #FFD54F;border-radius:12px;display:flex;align-items:flex-start;gap:10px;">
+              <span style="font-size:18px;line-height:1;">⚠️</span>
+              <p style="font-size:13px;color:#5D4037;margin:0;line-height:1.5;font-weight:500;">
+                <strong>Allergen Notice:</strong> This product contains dairy, eggs, wheat, and soy. M&amp;M's may contain peanuts, and it is baked in a kitchen that also handles tree nuts. If you have any allergies, please inquire beforehand by emailing <a href="mailto:thecozytin@gmail.com" style="color:inherit;text-decoration:underline;">thecozytin@gmail.com</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Delivery info -->
+          <div class="pd-delivery">
+            <div class="pd-del-row"><span>Pickup from our Morton Grove kitchen</span></div>
+            <div class="pd-del-row"><span>Baked fresh to order</span></div>
+            <div class="pd-del-row"><span>Order ahead — we'll confirm by text</span></div>
+          </div>
+
+          <!-- Order Form -->
+          <div class="pd-actions order-form" id="order-form-brownbutter">
+            <div class="form-magic form-magic-sm">
+              <div class="cookie-illust">
+                <div class="steam-wrap">
+                  <div class="steam steam-1"></div>
+                  <div class="steam steam-2"></div>
+                  <div class="steam steam-3"></div>
+                </div>
+                <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="55" cy="58" r="42" fill="#C98B4E"/>
+                  <circle cx="55" cy="58" r="42" fill="none" stroke="#A66B33" stroke-width="2.5" opacity=".55"/>
+                  <ellipse cx="40" cy="42" rx="5" ry="4.2" fill="#C62828"/>
+                  <ellipse cx="58" cy="38" rx="5" ry="4.2" fill="#2E9E4F"/>
+                  <ellipse cx="50" cy="54" rx="5" ry="4.2" fill="#C62828"/>
+                  <ellipse cx="66" cy="56" rx="5" ry="4.2" fill="#2E9E4F"/>
+                  <ellipse cx="34" cy="62" rx="5" ry="4.2" fill="#2E9E4F"/>
+                  <ellipse cx="48" cy="72" rx="5" ry="4.2" fill="#2E9E4F"/>
+                  <ellipse cx="64" cy="74" rx="5" ry="4.2" fill="#C62828"/>
+                  <ellipse cx="78" cy="64" rx="5" ry="4.2" fill="#C62828"/>
+                  <circle cx="88" cy="38" r="14" fill="var(--blush)"/>
+                </svg>
+                <div class="crumb-field">
+                  <div class="crumb crumb-1"></div>
+                  <div class="crumb crumb-2"></div>
+                  <div class="crumb crumb-3"></div>
+                </div>
+              </div>
+              <div class="fresh-badge"><span class="fresh-badge-dot" style="background:var(--green);"></span>Now Taking Orders</div>
+            </div>
+            <div class="order-form-header">
+              <div class="order-form-tag">Holiday Special · Dec 16–27</div>
+              <div class="order-form-title">Order your Brown Butter M&amp;M Tin</div>
+              <p class="order-form-desc">Fill in your details below and we'll text you to confirm your pickup time.</p>
+            </div>
+            <div class="steps">
+              <div class="step"><span class="step-num">1</span> Order</div>
+              <div class="step"><span class="step-num">2</span> We confirm</div>
+              <div class="step"><span class="step-num">3</span> Pay &amp; pickup</div>
+            </div>
+            <div class="fg two">
+              <div>
+                <label class="fl" for="gf-bbmm-name">Your Name</label>
+                <input class="fi" id="gf-bbmm-name" type="text" placeholder="Jane Doe" required>
+              </div>
+              <div>
+                <label class="fl" for="gf-bbmm-phone">Phone Number</label>
+                <input class="fi" id="gf-bbmm-phone" type="tel" placeholder="(312) 555-1234" required>
+              </div>
+            </div>
+            <div class="fg two">
+              <div>
+                <label class="fl" for="gf-bbmm-date">Preferred Order Date</label>
+                <input class="fi" id="gf-bbmm-date" type="date" min="2026-12-16" max="2026-12-27" style="cursor:pointer;">
+              </div>
+              <div>
+                <label class="fl" for="gf-bbmm-comments">Additional Comments</label>
+                <input class="fi" id="gf-bbmm-comments" type="text" placeholder="Special requests, quantity, etc.">
+              </div>
+            </div>
+            <button class="fsub" onclick="submitGoogleForm('gf-bbmm','Brown Butter M&amp;M Tin ($38.00) ')">Place Your Order — $38</button>
+            <p class="zelle-note">We'll text you at the number above to confirm your order and pickup time. We accept Zelle — pickup in Morton Grove.</p>
+          </div>
+
+          <!-- Single accordion: Storage tips -->
+          <div class="accord">
+            <div class="ac-item">
+              <button class="ac-btn" onclick="toggleAcc(this)">
+                Storage &amp; Serving Tips
+                <svg class="ac-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="ac-body"><div class="ac-content">
+                Best enjoyed fresh the day of pickup — gently warm a cookie for 10–15 seconds to get the chocolate soft and gooey again. Keep the tin covered at room temperature for up to 2 days, or refrigerate to keep it longer.
+              </div></div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+  <!-- FEATURE CARDS — why it hits different -->
+  <section class="pd-features">
+    <div class="pd-feat-eyebrow rv">Why it hits different</div>
+    <h2 class="pd-feat-heading rv d1">Made the right way,<br><em>every single time.</em></h2>
+    <div class="pd-feat-grid">
+      <div class="pd-feat-card rv">
+        <span class="pd-feat-icon">🧈</span>
+        <div class="pd-feat-title">Real Butter Only</div>
+        <p class="pd-feat-body">No substitutes, no shortcuts. Unsalted real butter in every batch — you taste the difference from the first bite.</p>
+      </div>
+      <div class="pd-feat-card rv d1">
+        <span class="pd-feat-icon">🎄</span>
+        <div class="pd-feat-title">Dressed for the Holidays</div>
+        <p class="pd-feat-body">Red and green M&amp;M's and melted milk chocolate over soft brown butter cookies. Only here December 16th–27th.</p>
+      </div>
+      <div class="pd-feat-card rv d2">
+        <span class="pd-feat-icon">📦</span>
+        <div class="pd-feat-title">The Tin You Keep</div>
+        <p class="pd-feat-body">Our branded CozyTin is more than packaging — it's reusable, sturdy, and built to last. Keep it on your shelf or pass it on full.</p>
+      </div>
+      <div class="pd-feat-card rv d3">
+        <span class="pd-feat-icon">🏙️</span>
+        <div class="pd-feat-title">Local &amp; Homemade</div>
+        <p class="pd-feat-body">We don't ship nationwide — pickup is part of the experience. Fresh from our Morton Grove kitchen, straight to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER QUOTE + SPECS — black section -->
+  <section class="pd-quote-s">
+    <div class="pd-quote-inner rv">
+      <span class="pd-quote-mark">"</span>
+      <blockquote class="pd-quote-text">Made from scratch. Baked with love.<br>That's the whole point.</blockquote>
+      <cite class="pd-quote-by">— Hamnah · CozyTin, Est. 2025</cite>
+    </div>
+    <div class="pd-specs-row rv d1">
+      <div class="pd-spec-item"><span class="pd-spec-v">$38</span><span class="pd-spec-l">Per Tin</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-v">Pickup</span><span class="pd-spec-l">Morton Grove</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-v">Scratch</span><span class="pd-spec-l">Every Batch</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-v">Dec 16–27</span><span class="pd-spec-l">Holiday Special</span></div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="pd-cta-band">
+    <div class="pd-cta-inner rv">
+      <h2 class="pd-cta-h">Order your tin<br><em>today.</em></h2>
+      <p class="pd-cta-p">The Brown Butter M&amp;M Tin is our holiday special, available December 16th–27th — baked fresh from scratch and ready for pickup in Morton Grove.</p>
+      <button class="btn-p" style="max-width:380px;margin:0 auto;width:100%;padding:17px 28px;font-size:15px;font-weight:800;border-radius:14px;" onclick="document.getElementById('order-form-brownbutter').scrollIntoView({behavior:'smooth'})">Order Now — $38</button>
+    </div>
+  </section>
+  </div>
+
+  <!-- GIFT SECTION -->
+  <section class="gift-section">
+    <div class="gift-inner">
+      <div class="gift-eyebrow rv">The perfect gift</div>
+      <h2 class="gift-heading rv">More than cookies —<br><em>it's a whole vibe.</em></h2>
+      <p class="gift-sub rv">A warm tin of fresh-baked treats says more than any card ever could. Perfect for every occasion — or no occasion at all.</p>
+      <div class="gift-cards">
+        <div class="gift-card rv">
+          <div class="gift-card-icon">🎂</div>
+          <div class="gift-card-title">Birthdays</div>
+          <p class="gift-card-body">Skip the generic cake. Show up with a Brown Butter M&amp;M Tin — they'll never forget it.</p>
+        </div>
+        <div class="gift-card rv d1">
+          <div class="gift-card-icon">🎁</div>
+          <div class="gift-card-title">Holidays & Celebrations</div>
+          <p class="gift-card-body">Eid, Christmas, Thanksgiving, housewarming — a CozyTin is the gift that always fits.</p>
+        </div>
+        <div class="gift-card rv d2">
+          <div class="gift-card-icon">💛</div>
+          <div class="gift-card-title">Just Because</div>
+          <p class="gift-card-body">No reason needed. Surprise someone you love with a fresh tin — because they deserve it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="ftop">
+      <div>
+        <img src="images/white-logo.png" alt="CozyTin" class="footer-logo-img">
+        <p class="fdesc">Homemade cookie tins baked from scratch in Morton Grove, IL. Made with real ingredients and lots of love.</p>
+      </div>
+      <div>
+        <div class="fcol-t">Navigate</div>
+        <div class="flinks">
+          <button class="flink" onclick="goPage('home')">Home</button>
+          <button class="flink" onclick="goPage('about')">Our Story</button>
+          <button class="flink" onclick="goPage('brownbutter')" style="color:rgba(255,255,255,.75)">Brown Butter M&amp;M Tin</button>
+        </div>
+      </div>
+      <div>
+        <div class="fcol-t">Contact</div>
+        <div class="flinks">
+          <a class="flink" href="mailto:thecozytin@gmail.com">thecozytin@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <span class="fcopy">© 2026 CozyTin · All rights reserved</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/thecozytin/" target="_blank" rel="noopener" class="soc" aria-label="Instagram"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.tiktok.com/@cozy.tin" target="_blank" rel="noopener" class="soc" aria-label="TikTok"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.77-.39 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34l-.03-7.29a8.24 8.24 0 0 0 4.84 1.55V6.12a4.85 4.85 0 0 1-1.04-.43z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================
      BISCOFF TIN PRODUCT PAGE
      ============================ -->
 <div class="page" id="page-biscoff">
@@ -2547,7 +2879,7 @@ footer{
 
       <!-- RIGHT: product info column -->
       <div class="pd-info-col rv right">
-        <div class="pd-badge" style="background:var(--green);color:#fff;">🤎 New Drop</div>
+        <div class="pd-badge" style="background:var(--green);color:#fff;">🤎 Signature Flavor</div>
           <h1 class="pd-name">Biscoff<br>Tin</h1>
           <p class="pd-sub">Biscoff cookie butter baked into a thick, soft cookie</p>
 
@@ -2577,10 +2909,10 @@ footer{
           <!-- Price row -->
           <div class="pd-price-row">
             <span class="pd-price">$38</span>
-            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8F3EC;color:#2E7D52;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(46,125,82,.3);">✨ Just Launched</span>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8F3EC;color:#2E7D52;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(46,125,82,.3);">✨ Always Available</span>
           </div>
 
-          <p class="pd-desc">Our newest drop. Thick, soft-baked cookies made with Biscoff cookie butter in the dough and studded with white chocolate, then topped with dollops of cookie butter, milk chocolate drops, and a generous Biscoff crumb. That warm, caramelized, cinnamon-spiced flavor in every single bite — made completely from scratch. Order ahead and pick up fresh in Morton Grove.</p>
+          <p class="pd-desc">Thick, soft-baked cookies made with Biscoff cookie butter in the dough and studded with white chocolate, then topped with dollops of cookie butter, milk chocolate drops, and a generous Biscoff crumb. That warm, caramelized, cinnamon-spiced flavor in every single bite — made completely from scratch. Order ahead and pick up fresh in Morton Grove.</p>
 
           <!-- Ingredients — visible, not hidden in accordion -->
           <div class="pd-ings">
@@ -2642,7 +2974,7 @@ footer{
               <div class="fresh-badge"><span class="fresh-badge-dot" style="background:var(--green);"></span>Now Taking Orders</div>
             </div>
             <div class="order-form-header">
-              <div class="order-form-tag">New Drop</div>
+              <div class="order-form-tag">Signature Flavor</div>
               <div class="order-form-title">Order your Biscoff Tin</div>
               <p class="order-form-desc">Fill in your details below and we'll text you to confirm your pickup time.</p>
             </div>
@@ -2729,7 +3061,7 @@ footer{
       <div class="pd-spec-item"><span class="pd-spec-v">$38</span><span class="pd-spec-l">Per Tin</span></div>
       <div class="pd-spec-item"><span class="pd-spec-v">Pickup</span><span class="pd-spec-l">Morton Grove</span></div>
       <div class="pd-spec-item"><span class="pd-spec-v">Scratch</span><span class="pd-spec-l">Every Batch</span></div>
-      <div class="pd-spec-item"><span class="pd-spec-v">🤎</span><span class="pd-spec-l">New Drop</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-v">🤎</span><span class="pd-spec-l">Signature Flavor</span></div>
     </div>
   </section>
 
@@ -2737,7 +3069,7 @@ footer{
   <section class="pd-cta-band">
     <div class="pd-cta-inner rv">
       <h2 class="pd-cta-h">Order your tin<br><em>today.</em></h2>
-      <p class="pd-cta-p">The Biscoff Tin is our newest drop — baked fresh from scratch and ready for pickup in Morton Grove.</p>
+      <p class="pd-cta-p">The Biscoff Tin is a signature favorite — baked fresh from scratch and ready for pickup in Morton Grove.</p>
       <button class="btn-p" style="max-width:380px;margin:0 auto;width:100%;padding:17px 28px;font-size:15px;font-weight:800;border-radius:14px;" onclick="document.getElementById('order-form-biscoff').scrollIntoView({behavior:'smooth'})">Order Now — $38</button>
     </div>
   </section>
@@ -2862,7 +3194,7 @@ footer{
 
       <!-- RIGHT: product info column -->
       <div class="pd-info-col rv right">
-        <div class="pd-badge" style="background:var(--green);color:#fff;">🖤 New Drop</div>
+        <div class="pd-badge" style="background:var(--green);color:#fff;">🖤 Signature Flavor</div>
           <h1 class="pd-name">Cookies &amp; Cream<br>Tin</h1>
           <p class="pd-sub">Crushed cookies-and-cream baked into a thick, soft cookie</p>
 
@@ -2892,10 +3224,10 @@ footer{
           <!-- Price row -->
           <div class="pd-price-row">
             <span class="pd-price">$35</span>
-            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8F3EC;color:#2E7D52;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(46,125,82,.3);">✨ Just Launched</span>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8F3EC;color:#2E7D52;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(46,125,82,.3);">✨ Always Available</span>
           </div>
 
-          <p class="pd-desc">Our newest drop. Thick, soft-baked cookies packed with crushed cookies-and-cream and white chocolate, finished with a melted milk chocolate top and chocolate drops. Speckled through and through, and made completely from scratch. Order ahead and pick up fresh in Morton Grove.</p>
+          <p class="pd-desc">Thick, soft-baked cookies packed with crushed cookies-and-cream and white chocolate, finished with a melted milk chocolate top and chocolate drops. Speckled through and through, and made completely from scratch. Order ahead and pick up fresh in Morton Grove.</p>
 
           <!-- Ingredients — visible, not hidden in accordion -->
           <div class="pd-ings">
@@ -2957,7 +3289,7 @@ footer{
               <div class="fresh-badge"><span class="fresh-badge-dot" style="background:var(--green);"></span>Now Taking Orders</div>
             </div>
             <div class="order-form-header">
-              <div class="order-form-tag">New Drop</div>
+              <div class="order-form-tag">Signature Flavor</div>
               <div class="order-form-title">Order your Cookies &amp; Cream Tin</div>
               <p class="order-form-desc">Fill in your details below and we'll text you to confirm your pickup time.</p>
             </div>
@@ -3044,7 +3376,7 @@ footer{
       <div class="pd-spec-item"><span class="pd-spec-v">$35</span><span class="pd-spec-l">Per Tin</span></div>
       <div class="pd-spec-item"><span class="pd-spec-v">Pickup</span><span class="pd-spec-l">Morton Grove</span></div>
       <div class="pd-spec-item"><span class="pd-spec-v">Scratch</span><span class="pd-spec-l">Every Batch</span></div>
-      <div class="pd-spec-item"><span class="pd-spec-v">🖤</span><span class="pd-spec-l">New Drop</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-v">🖤</span><span class="pd-spec-l">Signature Flavor</span></div>
     </div>
   </section>
 
@@ -3052,7 +3384,7 @@ footer{
   <section class="pd-cta-band">
     <div class="pd-cta-inner rv">
       <h2 class="pd-cta-h">Order your tin<br><em>today.</em></h2>
-      <p class="pd-cta-p">The Cookies &amp; Cream Tin is our newest drop — baked fresh from scratch and ready for pickup in Morton Grove.</p>
+      <p class="pd-cta-p">The Cookies &amp; Cream Tin is a signature favorite — baked fresh from scratch and ready for pickup in Morton Grove.</p>
       <button class="btn-p" style="max-width:380px;margin:0 auto;width:100%;padding:17px 28px;font-size:15px;font-weight:800;border-radius:14px;" onclick="document.getElementById('order-form-cookiescream').scrollIntoView({behavior:'smooth'})">Order Now — $35</button>
     </div>
   </section>
@@ -3152,25 +3484,25 @@ footer{
       <div class="pd-crumb">
         <button onclick="goPage('home')">Home</button>
         <span class="pd-crumb-sep">›</span>
-        <span style="color:var(--navy);font-weight:600;">Double Chocolate Marshmallow</span>
+        <span style="color:var(--navy);font-weight:600;">S'mores</span>
       </div>
     </div>
     <div class="pd-main">
       <!-- LEFT: photo + social proof -->
       <div>
         <div class="pd-photo rv left">
-          <img src="images/brownie-1.jpg" alt="Double Chocolate Marshmallow Cookie Tin">
+          <img src="images/brownie-1.jpg" alt="S'mores Cookie Tin">
         </div>
         <!-- Second image below -->
         <div style="margin-top:16px;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:1;box-shadow:0 24px 60px rgba(27,58,107,.08);" class="rv">
-          <img src="images/brownie-2.jpg" alt="Double Chocolate Marshmallow Close-up" style="width:100%;height:100%;object-fit:cover;">
+          <img src="images/brownie-2.jpg" alt="S'mores Close-up" style="width:100%;height:100%;object-fit:cover;">
         </div>
       </div>
 
       <!-- RIGHT: product info column -->
       <div class="pd-info-col rv right">
         <div class="pd-badge" style="background:var(--navy);color:#fff;">🍫 Now Taking Orders</div>
-          <h1 class="pd-name">Double Chocolate<br>Marshmallow</h1>
+          <h1 class="pd-name">S'mores</h1>
           <p class="pd-sub">Fudgy brownies loaded with toasted marshmallow</p>
 
           <!-- Stat pills -->
@@ -3291,7 +3623,7 @@ footer{
                 <input class="fi" id="gf-brownie-comments" type="text" placeholder="Special requests, etc.">
               </div>
             </div>
-            <button class="fsub" onclick="submitGoogleForm('gf-brownie','Double Chocolate Marshmallow ($30.00)')">Place Your Order — $30</button>
+            <button class="fsub" onclick="submitGoogleForm('gf-brownie', 'S’mores ($30.00)')">Place Your Order — $30</button>
             <p class="zelle-note">We'll text you at the number above to confirm your order and pickup time. We accept Zelle — pickup in Morton Grove.</p>
           </div>
 
@@ -3402,7 +3734,7 @@ footer{
           <button class="flink" onclick="goPage('home')">Home</button>
           <button class="flink" onclick="goPage('about')">Our Story</button>
           <button class="flink" onclick="goPage('product')">The Chicago Classic</button>
-          <button class="flink" onclick="goPage('brownie')" style="color:rgba(255,255,255,.75)">Double Chocolate Marshmallow</button>
+          <button class="flink" onclick="goPage('brownie')" style="color:rgba(255,255,255,.75)">S'mores</button>
         </div>
       </div>
       <div>
@@ -3495,6 +3827,11 @@ function bellClick(btn) {
 function updateHomeOrderBtn(sel) {
   var btn = document.getElementById('gf-submit');
   if (!btn) return;
+  var product = (window.cozyProducts || []).find(function(item) { return item.formValue === sel.value; });
+  if (product) {
+    btn.textContent = product.price === null ? 'Place Your Order' : 'Place Your Order — $' + product.price;
+    return;
+  }
   var m = (sel.value || '').match(/\(\$(\d+)(?:\.\d+)?\)/);
   btn.textContent = m ? 'Place Your Order — $' + m[1] : 'Place Your Order';
 }
@@ -3510,6 +3847,8 @@ function submitGoogleForm(prefix, presetTin) {
   var name     = (nameEl || {}).value || '';
   var phone    = (phoneEl || {}).value || '';
   var tin      = presetTin || (tinEl ? tinEl.value : '');
+  var selectedProduct = window.cozyProducts.find(function(product) { return product.formValue === tin || product.legacyValue === tin; });
+  if (selectedProduct) tin = selectedProduct.formValue;
   var date     = (dateEl || {}).value || '';
   var comments = (commentsEl || {}).value || '';
 
@@ -3527,7 +3866,7 @@ function submitGoogleForm(prefix, presetTin) {
     /* Google Forms expects date as YYYY-MM-DD */
     params.append('entry.1023560349', date);
   }
-  params.append('entry.690128971', comments.trim());
+  params.append('entry.690128971', (selectedProduct && selectedProduct.orderNote ? selectedProduct.orderNote + ' ' : '') + comments.trim());
 
   /* Submit via hidden iframe to avoid redirect */
   var iframe = document.getElementById('gf-hidden-iframe');
