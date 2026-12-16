@@ -20,7 +20,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .holiday::before { display: none; }
 .holiday > * { position: relative; z-index: 1; }
 .holiday-head { text-align: center; margin: 0 auto 52px; }
-.holiday-title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-style: italic; font-size: clamp(54px, 11vw, 128px); line-height: .95; letter-spacing: -1px; color: #fff; }
+.holiday-title { font-family: 'Caprasimo', serif; font-weight: 700; font-style: italic; font-size: clamp(54px, 11vw, 128px); line-height: .95; letter-spacing: -1px; color: #fff; }
 .holiday-title span { display: inline-block; }
 .holiday-title span:first-child { color: #ffeceb; text-shadow: 0 0 6px #ff8a80, 0 0 18px var(--hr), 0 0 42px var(--hr), 0 0 90px #d40012; animation: holidayPulse 2.8s ease-in-out infinite; }
 .holiday-title span:last-child { color: #eafff3; text-shadow: 0 0 6px #8dffc0, 0 0 18px #12d96a, 0 0 42px #0fbf5c, 0 0 90px #04803a; animation: holidayPulse 2.8s ease-in-out -1.4s infinite; }
@@ -121,7 +121,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .tin-info .pd-desc { font-size: 17px; line-height: 1.5; margin: 12px 0 18px; }
 .tin-add .add-btn { width: 100%; min-height: 56px; font-size: 17px; justify-content: center; } .tin-add .stepper { width: 100%; justify-content: space-between; background: #fff; } .tin-add .stepper button { width: 64px; height: 53px; } .tin-add .stepper span { font-size: 19px; }
 .tin-allergy { font-size: 15px; line-height: 1.5; margin: 16px 0; color: #5d4037; }
-.more-h { font-family: 'Cormorant Garamond', serif; color: var(--navy); font-size: 32px; margin: 40px 0 16px; }
+.more-h { font-family: 'Caprasimo', serif; color: var(--navy); font-size: 32px; margin: 40px 0 16px; }
 @media (max-width: 799px) { .products-wrap.more { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; } .more .prod-card { flex: 0 0 46%; } }
 @media (min-width: 800px) { .tin-page { padding: 0 40px 110px; } .tin-main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; } .tin-pics { margin: 0; padding: 0; scroll-padding: 0; align-self: start; } .tin-info { padding-top: 12px; } .products-wrap.more { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 
@@ -140,3 +140,52 @@ footer { padding-bottom: 100px; }
   .order-form .fg.two { grid-template-columns: 1fr; }
 }
 @media (max-width: 799px) { .black-text { padding-bottom: 40px; } }
+
+/* Brand: headlines match the logo, the tin's blue, and the mascot */
+body { font-synthesis: none; }
+h1, h2, h3, .prod-card-name, .pd-name { letter-spacing: 0 !important; text-wrap: balance; }
+.holiday-title { font-size: clamp(46px, 9.5vw, 112px); line-height: 1; }
+.menu-head { max-width: 760px; } .menu-head .intro-h { font-size: clamp(34px, 5vw, 58px); line-height: 1.05; }
+.prod-card-name { font-size: clamp(20px, 2vw, 25px); line-height: 1.1; }
+.tin-title .pd-name { font-size: clamp(31px, 4vw, 50px); line-height: 1.05; } .more-h { font-size: 27px; } .contact-h { font-size: clamp(31px, 4.4vw, 50px); line-height: 1.08; }
+.mascot { position: relative; display: inline-block; width: 110px; flex: none; } .mascot img { display: block; width: 100%; height: auto; }
+.mascot .hat { position: absolute; width: 58%; left: 12%; top: -13%; transform: rotate(-9deg); z-index: 1; }
+.products-grid { position: relative; padding-bottom: 130px; }
+.products-grid::before { content: ''; position: absolute; left: 0; right: 0; top: -13px; height: 14px; background: radial-gradient(circle at 14px 14px, var(--blush) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x; z-index: 2; }
+.holiday .brownie-img-wrap img { aspect-ratio: 1861/1977; object-position: center; }
+.holiday-name { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .holiday-name .brownie-h { font-size: clamp(33px, 4.6vw, 62px); line-height: 1.02; } .holiday-name .brownie-h em { font-size: .72em; margin-top: 4px; }
+.holiday-name .mascot { width: 82px; margin-bottom: 14px; }
+.tin-pics img { aspect-ratio: 1861/1977; }
+.how { position: relative; }
+.walker { position: absolute; left: 0; right: 0; bottom: 100%; height: 100px; overflow: hidden; pointer-events: none; }
+.walker .mascot { position: absolute; bottom: -2px; left: 0; width: 56px; animation: cozyWalk 16s linear infinite; } .walker .mascot img, .walker .hat { animation: cozyStep .5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.walker .hat { animation: none; }
+@keyframes cozyWalk { from { left: -70px; } to { left: 100%; } } @keyframes cozyStep { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.black-s { background: var(--navy); } .black-s::before, .black-s::after { display: none; } .black-body { color: #d5deee; } .story-h { font-style: normal; line-height: 1.14; font-size: clamp(27px, 3.6vw, 44px); }
+.story-mascot { display: flex; justify-content: center; align-items: flex-end; padding-top: 50px; } .story-mascot .mascot { width: 150px; }
+#order-done .mascot { width: 100px; margin: 18px 0 10px; }
+@media (max-width: 799px) { .ann { font-size: 12px; white-space: nowrap; overflow: hidden; } .ann strong { display: none; } .holiday { padding-top: 48px; } .holiday-date { font-size: 13px; margin-top: 10px; } .holiday .brownie-imgs { margin: 0 -8px; } .holiday-name .brownie-h { margin-bottom: 12px; } .black-s { display: flex; flex-direction: column-reverse; } .story-mascot { justify-content: flex-start; padding: 44px 24px 0; } .story-mascot .mascot { width: 96px; } .black-text { padding-top: 18px; } }
+@media (min-width: 900px) { .holiday .brownie-inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; } .holiday .brownie-imgs { grid-template-columns: 1fr; } .holiday .brownie-img-wrap:first-child { margin-top: 0; } .holiday .brownie-img-wrap:last-child { display: none; } .holiday-name .mascot { width: 130px; } .story-mascot .mascot { width: 250px; } .story-mascot { padding: 70px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .walker .mascot { animation: none; left: 24px; } .walker .mascot img { animation: none; } }
+
+/* Every tin has its own color, set in catalog.js */
+.prod-card { background: var(--tin); color: var(--on); border-radius: 22px; overflow: hidden; }
+.prod-card .prod-card-img { border-radius: 0; } .prod-card-img img { object-position: var(--focus); }
+.prod-card .prod-card-name, .prod-card .prod-card-desc, .prod-card .prod-card-price { color: var(--on); }
+.prod-card .prod-card-name { margin: 14px 14px 5px; width: auto; } .prod-card .prod-card-desc { margin: 0 14px 10px; width: auto; opacity: .92; } .card-foot { padding: 0 10px 14px 14px; }
+.prod-card .add-btn { background: var(--on); color: var(--tin); box-shadow: none; } .prod-card .prod-card-badge { background: #fff; color: var(--tin); }
+.products-wrap { gap: 12px; } .card-open > .prod-card-name, .card-open > .prod-card-desc { width: auto; }
+.page-tin { background: var(--tin); color: var(--on); min-height: 100vh; } .page-tin .tin-page { background: none; } .page-tin .tin-back, .page-tin .pd-name, .page-tin .pd-desc, .page-tin .tin-allergy, .page-tin .more-h, .page-tin .ac-btn, .page-tin .ac-content { color: var(--on); }
+.page-tin .pd-name { font-size: clamp(44px, 6.4vw, 88px) !important; line-height: .98; margin: 0; } .tin-hook { font-family: 'Caprasimo', serif; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.2; margin-top: 10px; }
+.page-tin .tin-info .pd-desc { margin-top: 10px; opacity: .94; } .page-tin .tin-info .pd-badge { background: #fff; color: var(--tin); } .page-tin .tin-info .holiday-badge { color: #fff; }
+.page-tin .tin-add .add-btn { background: var(--on); color: var(--tin); min-height: 62px; font-size: 20px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.tin-pics img { object-position: var(--focus); } .page-tin .ac-item, .page-tin .accord { border-color: color-mix(in srgb, var(--on) 28%, transparent); }
+.tin-review { margin: 22px 0 0; } .tin-review blockquote { font-family: 'Caprasimo', serif; font-size: 21px; line-height: 1.25; } .tin-review figcaption { font-weight: 700; margin-top: 6px; }
+.page-tin .more .prod-card { box-shadow: 0 0 0 2px rgba(255,255,255,.28); }
+.holiday-left { color: #fff; font-weight: 800; font-size: 17px; margin-top: 10px; }
+.pair { max-width: 1120px; margin: 14px auto 0; background: var(--navy); color: #fff; border-radius: 22px; overflow: hidden; } #menu + .pair { max-width: 1240px; }
+.pair-pics { display: grid; grid-template-columns: 1fr 1fr; } .pair-pics img { width: 100%; aspect-ratio: 1; object-fit: cover; } .pair-text { padding: 20px 18px 22px; } .pair h2 { font-family: 'Caprasimo', serif; font-size: clamp(31px, 4vw, 54px); line-height: 1.04; font-weight: 400; } .pair p { margin: 10px 0 16px; color: #d5deee; }
+.pair-btn { min-height: 56px; width: 100%; border-radius: 100px; background: var(--gold); color: #1a1405; font-weight: 800; font-size: 18px; }
+@media (min-width: 800px) { .pair { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; } .pair-text { padding: 32px 44px; } .pair-btn { width: auto; padding: 0 36px; } .pair-pics img { aspect-ratio: 4/5; } }
+@media (max-width: 799px) { .holiday-title { font-size: 44px; } .holiday-left { margin-top: 8px; font-size: 15px; } }
+.page-tin .ac-chev { color: var(--on); stroke: var(--on); } .no-holiday .hat { display: none; }
