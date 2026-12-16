@@ -4,9 +4,11 @@ Static website with hash-based product pages and the existing Google Forms order
 
 ## Flavors and ordering
 
-The product catalog in `catalog.js` controls the ordering dropdown and the Double Chocolate page. The entry marked `weekly` fills the featured special on the home page. It is currently the Brown Butter M&M Tin ($38, holiday special, December 16–27, 2026), whose card and page are in `index.html` (`hasPage: true`). Its Google Form choice must be exactly `Brown Butter M&M Tin ($38.00) ` (with the trailing space).
+`catalog.js` builds the holiday special, menu cards, product pages, navigation and order form from one list. To add, remove or reprice a tin, edit that list only.
 
-Google Forms choices must match exactly, including punctuation and trailing spaces. Double Chocolate is $30 and has no dedicated Google Form choice yet: its requests use the existing “Multiple quantity” option, with the requested flavor and $30 price included in the comments. Add a dedicated choice in Google Forms and update `formValue` when available. Existing order submission uses a hidden iframe; the browser cannot verify Google's response, and the owner confirms orders by text.
+- `formValue` must match the Google Form choice exactly, including punctuation and trailing spaces, or Google rejects the order without telling the site.
+- A tin with `until` is the featured special. It comes off the site after that date, and the original banner shows instead.
+- Orders with more than one tin use the form's "Multiple quantity" choice. The comments hold the full order, total, text-list opt-in and traffic source. Double Chocolate has no form choice yet, so it always uses this.
 
 ## Reviews setup
 
